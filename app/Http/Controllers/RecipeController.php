@@ -31,7 +31,7 @@ class RecipeController extends Controller
             'servings' => 'required|integer',
         ]);
 
-        $validated["author"] = $request->user()->id;
+        $validated["author_id"] = $request->user()->id;
         $validated["ingredients"] = "[" . implode(",",$validated["ingredients"]) . "]";
         $validated["instructions"] = "[" . implode(",",$validated["instructions"]) . "]";
 
@@ -45,7 +45,7 @@ class RecipeController extends Controller
      */
     public function show(Recipe $recipe)
     {
-        return response()->json($recipe->withCount('likes')->get(), 200);
+        return response()->json(Recipe::where("id", $recipe->id)->withCount('likes')->first(), 200);
     }
 
     /**
@@ -71,7 +71,7 @@ class RecipeController extends Controller
             $validated["instructions"] = "[" . implode(",",$validated["instructions"]) . "]";
         }
 
-        if($recipe["author"] != $request->user()->id) {
+        if($recipe["author_id"] != $request->user()->id) {
             return response("Forbidden\n", 401);
         }
         else {
@@ -86,7 +86,7 @@ class RecipeController extends Controller
      */
     public function destroy(Recipe $recipe, Request $request)
     {
-        if($recipe["author"] != $request->user()->id) {
+        if($recipe["author_id"] != $request->user()->id) {
             return response("Forbidden\n", 401);
         }
         else{

@@ -52,7 +52,7 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
 
     public function recipes(): HasMany
     {
-        return $this->hasMany(Recipe::class, "author", "id");
+        return $this->hasMany(Recipe::class, "author_id", "id");
     }
 
     public function comments(): HasMany
@@ -67,11 +67,11 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
 
     public function following(): HasMany
     {
-        return $this->hasMany(User::class);
+        return $this->hasMany(Follow::class, "following_id", "id");
     }
 
     public function followers(): HasMany
     {
-        return $this->hasMany(User::class);
+        return $this->hasMany(Follow::class, "followed_id", "id");
     }
 }

@@ -11,11 +11,11 @@ class Follow extends Model
 {
     public function followed(): BelongsTo
     {
-        return $this->belongsTo(User::class, "id", "user_id");
+        return $this->belongsTo(User::class, "followed_id", "id");
     }
 
     public function following(): BelongsTo
     {
-        return $this->belongsTo(User::class, "id", "user_id");
+        return $this->belongsTo(User::class, "following_id", "id");
     }
 }

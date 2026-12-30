@@ -17,7 +17,7 @@ return new class extends Migration
             $table->unsignedBigInteger('followed_id');
             $table->unsignedBigInteger('following_id');
             $table->foreign('followed_id')->references('id')->on('users')->cascadeOnDelete();
-            $table->foreign('following_id')->references('id')->on('recipes')->cascadeOnDelete();
+            $table->foreign('following_id')->references('id')->on('users')->cascadeOnDelete();
         });
     }
 

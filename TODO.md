@@ -1,11 +1,11 @@
+- [ ] Implement password changing
 - [ ] Establish user authentication
-- [ ] create recommendation endpoints (most recent and most liked)
 - [ ] Add search feature in recipe index controller
-- [ ] Add liked recipe ids when retrieving user
-- [ ] Add followed ids when retrieving users
-- [ ] Add following ids when retrieving users
-- [ ] Add liked recipe ids when retrieving user
-- [ ] Create user crud controllers
+- [ ] create recommendation endpoints (most recent and most liked)
+- [x] Add followed ids when retrieving user
+- [x] Add following ids when retrieving user
+- [x] Add liked recipe ids when retrieving user
+- [x] Create user crud controllers
 - [x] Create follow crud controllers
 - [x] Create follow table
 - [x] Add like count when retrieving recipe

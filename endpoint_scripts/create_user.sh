@@ -4,8 +4,8 @@ curl -X POST localhost:8000/api/user/register \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
 -d '{
-        "name":"risu cantik",
-        "email":"saraswati@gmail.com",
+        "name":"bibob",
+        "email":"wowowo@gmail.com",
         "password":"12345678"
     }'
 

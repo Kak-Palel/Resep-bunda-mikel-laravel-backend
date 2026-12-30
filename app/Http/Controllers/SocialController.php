@@ -48,7 +48,7 @@ class SocialController extends Controller
     }
 
     public function delete_comment(Recipe $recipe, Comment $comment, Request $request) {
-        if($recipe["author"] != $request->user()->id and $comment["user_id"] != $request->user()->id) {
+        if($recipe["author_id"] != $request->user()->id and $comment["user_id"] != $request->user()->id) {
             return response("Forbidden\n", 401);
         }
         else{
