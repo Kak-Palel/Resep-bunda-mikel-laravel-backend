@@ -6,7 +6,7 @@
 - [ ] Create social routes
 - [ ] create recommendation endpoints (most recent and most liked)
 - [ ] Add search feature in recipe index controller
-- [ ] Create recipe crud controllers
+- [x] Create recipe crud controllers
 - [x] Initialize github repo
 - [x] Create recipe table
 - [x] Create recipe routes

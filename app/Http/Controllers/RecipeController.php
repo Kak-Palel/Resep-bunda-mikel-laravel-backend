@@ -31,7 +31,7 @@ class RecipeController extends Controller
             'servings' => 'required|integer',
         ]);
 
-        $validated["author"] = $request->user()["id"];
+        $validated["author"] = $request->user()->id;
         $validated["ingredients"] = "[" . implode(",",$validated["ingredients"]) . "]";
         $validated["instructions"] = "[" . implode(",",$validated["instructions"]) . "]";
 
@@ -53,7 +53,32 @@ class RecipeController extends Controller
      */
     public function update(Request $request, Recipe $recipe)
     {
-        //
+        $validated = $request->validate([
+            "title" => 'sometimes|string|max:256',
+            "description" => 'sometimes|string',
+            'image' => 'sometimes|string',
+            'ingredients' => 'sometimes|array',
+            'instructions' => 'sometimes|array',
+            'time_to_create' => 'sometimes|integer',
+            'difficulty' => 'sometimes|integer|max:3',
+            'servings' => 'sometimes|integer',
+        ]);
+
+        if(array_key_exists("ingredients", $validated)) {
+            $validated["ingredients"] = "[" . implode(",",$validated["ingredients"]) . "]";
+        }
+        if(array_key_exists("instructions", $validated)) {
+            $validated["instructions"] = "[" . implode(",",$validated["instructions"]) . "]";
+        }
+
+        if($recipe["author"] != $request->user()->id) {
+            return response("Forbidden\n", 401);
+        }
+        else {
+            Recipe::where("id", $recipe["id"])->update($validated);
+            return response($validated, 200);
+        }
+
     }
 
     /**
@@ -61,7 +86,12 @@ class RecipeController extends Controller
      */
     public function destroy(Recipe $recipe)
     {
-        $recipe->delete();
-        return response("", 204);
+        if($recipe["author"] != $request->user()->id) {
+            return response("Forbidden\n", 401);
+        }
+        else{
+            $recipe->delete();
+            return response("", 204);
+        }
     }
 }
