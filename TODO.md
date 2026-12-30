@@ -1,10 +1,16 @@
 - [ ] Establish user authentication
 - [ ] create recommendation endpoints (most recent and most liked)
 - [ ] Add search feature in recipe index controller
-- [ ] Create like table
-- [ ] Create like crud controllers
-- [ ] Create follow table
+- [ ] Add liked recipe ids when retrieving user
+- [ ] Add followed ids when retrieving users
+- [ ] Add following ids when retrieving users
+- [ ] Add liked recipe ids when retrieving user
+- [ ] Create user crud controllers
 - [ ] Create follow crud controllers
+- [ ] Create follow table
+- [x] Add like count when retrieving recipe
+- [x] Create like table
+- [x] Create like crud controllers
 - [x] Create comment table
 - [x] Create comment crud controllers
 - [x] Create social routes

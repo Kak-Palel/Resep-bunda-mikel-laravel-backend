@@ -12,7 +12,7 @@ class RecipeController extends Controller
      */
     public function index()
     {
-        return response()->json(Recipe::all(), 200);
+        return response()->json(Recipe::withCount('likes')->get(), 200);
     }
 
     /**
@@ -45,7 +45,7 @@ class RecipeController extends Controller
      */
     public function show(Recipe $recipe)
     {
-        return response()->json($recipe, 200);
+        return response()->json($recipe->withCount('likes')->get(), 200);
     }
 
     /**
