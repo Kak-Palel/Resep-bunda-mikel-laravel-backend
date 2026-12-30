@@ -64,4 +64,14 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     {
         return $this->hasMany(Like::class);
     }
+
+    public function following(): HasMany
+    {
+        return $this->hasMany(User::class);
+    }
+
+    public function followers(): HasMany
+    {
+        return $this->hasMany(User::class);
+    }
 }

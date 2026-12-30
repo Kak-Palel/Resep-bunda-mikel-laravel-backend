@@ -6,8 +6,8 @@
 - [ ] Add following ids when retrieving users
 - [ ] Add liked recipe ids when retrieving user
 - [ ] Create user crud controllers
-- [ ] Create follow crud controllers
-- [ ] Create follow table
+- [x] Create follow crud controllers
+- [x] Create follow table
 - [x] Add like count when retrieving recipe
 - [x] Create like table
 - [x] Create like crud controllers
