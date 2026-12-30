@@ -16,6 +16,32 @@ class UserController extends Controller
     }
 
     /**
+     * Display a most followed chef.
+     */
+    public function index_followed(Request $request)
+    {
+        if($request->has('limit')) {
+            return response()->json(User::withCount('followers')->orderByDesc("followers_count")->limit($request->limit)->get(), 200);
+        }
+        else {
+            return response()->json(User::withCount('followers')->orderByDesc("followers_count")->get(), 200);
+        }
+    }
+
+    /**
+     * Display a most liked chef.
+     */
+    public function index_liked(Request $request)
+    {
+        if($request->has('limit')) {
+            return response()->json(User::withCount('receivedLikes')->orderByDesc("received_likes_count")->limit($request->limit)->get(), 200);
+        }
+        else {
+            return response()->json(User::withCount('receivedLikes')->orderByDesc("received_likes_count")->get(), 200);
+        }
+    }
+
+    /**
      * Display the specified resource.
      */
     public function show(User $user)

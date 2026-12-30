@@ -11,8 +11,8 @@ Route::put("/recipe/{recipe}", [RecipeController::class, "update"])->middleware(
 Route::delete("/recipe/{recipe}", [RecipeController::class, "destroy"])->middleware('auth:sanctum');
 
 // recommendations
-Route::get("/recommendation/top_recent", [RecipeController::class, "index_recent"]);
-Route::get("/recommendation/top_liked", [RecipeController::class, "index_liked"]);
+Route::get("/recommendation/top_recent_recipe", [RecipeController::class, "index_recent"]);
+Route::get("/recommendation/top_liked_recipe", [RecipeController::class, "index_liked"]);
 
 // search
 Route::get("/search/recipe", [RecipeController::class, "search"]);

@@ -15,6 +15,7 @@ use Laravel\Fortify\PasskeyAuthenticatable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
 /**
  * @property int $id
@@ -74,4 +75,9 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     {
         return $this->hasMany(Follow::class, "followed_id", "id");
     }
+
+    public function receivedLikes(): HasManyThrough
+{
+    return $this->hasManyThrough(Like::class, Recipe::class, 'author_id', 'recipe_id', 'id','id');
+}
 }

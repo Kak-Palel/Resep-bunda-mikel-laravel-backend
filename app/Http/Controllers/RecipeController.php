@@ -74,7 +74,6 @@ class RecipeController extends Controller
         return response()->json(Recipe::where("id", $recipe->id)->withCount('likes')->first(), 200);
     }
 
-
     /**
     * Search a recipe with typo protection.
     */

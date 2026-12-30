@@ -135,8 +135,40 @@ CREATE TABLE IF NOT EXISTS "recipes"(
   "time_to_create" integer not null,
   "difficulty" integer not null,
   "servings" integer not null,
-  "author" integer not null,
-  foreign key("author") references "users"("id") on delete cascade
+  "author_id" integer not null,
+  foreign key("author_id") references "users"("id") on delete cascade
+);
+CREATE TABLE IF NOT EXISTS "likes"(
+  "id" integer primary key autoincrement not null,
+  "created_at" datetime,
+  "updated_at" datetime,
+  "user_id" integer not null,
+  "recipe_id" integer not null,
+  foreign key("recipe_id") references "recipes"("id") on delete no action on update no action,
+  foreign key("user_id") references "users"("id") on delete no action on update no action,
+  foreign key("user_id") references "users"("id") on delete cascade,
+  foreign key("recipe_id") references "recipes"("id") on delete cascade
+);
+CREATE TABLE IF NOT EXISTS "comments"(
+  "id" integer primary key autoincrement not null,
+  "created_at" datetime,
+  "updated_at" datetime,
+  "content" text not null,
+  "user_id" integer not null,
+  "recipe_id" integer not null,
+  foreign key("recipe_id") references "recipes"("id") on delete no action on update no action,
+  foreign key("user_id") references "users"("id") on delete no action on update no action,
+  foreign key("user_id") references "users"("id") on delete cascade,
+  foreign key("recipe_id") references "recipes"("id") on delete cascade
+);
+CREATE TABLE IF NOT EXISTS "follows"(
+  "id" integer primary key autoincrement not null,
+  "created_at" datetime,
+  "updated_at" datetime,
+  "followed_id" integer not null,
+  "following_id" integer not null,
+  foreign key("followed_id") references "users"("id") on delete cascade,
+  foreign key("following_id") references "users"("id") on delete cascade
 );
 
 INSERT INTO migrations VALUES(1,'0001_01_01_000000_create_users_table',1);
@@ -147,3 +179,8 @@ INSERT INTO migrations VALUES(5,'2025_08_14_170933_add_two_factor_columns_to_use
 INSERT INTO migrations VALUES(6,'2026_12_27_114611_create_personal_access_tokens_table',1);
 INSERT INTO migrations VALUES(7,'2026_12_29_090708_create_recipes_table',1);
 INSERT INTO migrations VALUES(8,'2026_12_29_110258_add_attributes_to_recipes_table',1);
+INSERT INTO migrations VALUES(13,'2026_12_30_141528_rename_author_to_author_id_in_recipe_table',6);
+INSERT INTO migrations VALUES(14,'2026_12_30_091021_create_comments_table',7);
+INSERT INTO migrations VALUES(15,'2026_12_30_102223_create_likes_table',7);
+INSERT INTO migrations VALUES(16,'2026_12_30_105717_cascade_delete_like_comment',7);
+INSERT INTO migrations VALUES(17,'2026_12_30_105943_create_follows_table',7);

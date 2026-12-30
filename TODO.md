@@ -1,7 +1,7 @@
 - [ ] Implement password changing
 - [ ] Establish user authentication
-- [ ] Add top chef by most followed chef
-- [ ] Add top chef by most liked chef
+- [x] Add top chef by most followed chef
+- [x] Add top chef by most liked chef
 - [x] Add search feature in recipe index controller
 - [s] Add search feature in user index controller
 - [x] create recommendation endpoints (most recent and most liked)
