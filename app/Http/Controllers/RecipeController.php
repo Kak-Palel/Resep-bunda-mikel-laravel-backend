@@ -84,7 +84,7 @@ class RecipeController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Recipe $recipe)
+    public function destroy(Recipe $recipe, Request $request)
     {
         if($recipe["author"] != $request->user()->id) {
             return response("Forbidden\n", 401);

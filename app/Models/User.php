@@ -54,8 +54,8 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
         return $this->hasMany(Recipe::class, "author", "id");
     }
 
-    // public function comments(): HasMany
-    // {
-    //     return $this->hasMany(Comment::class);
-    // }
+    public function comments(): HasMany
+    {
+        return $this->hasMany(Comment::class);
+    }
 }

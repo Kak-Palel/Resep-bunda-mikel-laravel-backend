@@ -1,11 +1,13 @@
 - [ ] Establish user authentication
-- [ ] Create comment table
-- [ ] Create comment crud controllers
-- [ ] Create like table
-- [ ] Create like crud controllers
-- [ ] Create social routes
 - [ ] create recommendation endpoints (most recent and most liked)
 - [ ] Add search feature in recipe index controller
+- [ ] Create like table
+- [ ] Create like crud controllers
+- [ ] Create follow table
+- [ ] Create follow crud controllers
+- [x] Create comment table
+- [x] Create comment crud controllers
+- [x] Create social routes
 - [x] Create recipe crud controllers
 - [x] Initialize github repo
 - [x] Create recipe table
