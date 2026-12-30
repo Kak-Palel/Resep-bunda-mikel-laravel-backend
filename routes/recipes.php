@@ -10,5 +10,9 @@ Route::post("/recipe", [RecipeController::class, "store"])->middleware('auth:san
 Route::put("/recipe/{recipe}", [RecipeController::class, "update"])->middleware('auth:sanctum');
 Route::delete("/recipe/{recipe}", [RecipeController::class, "destroy"])->middleware('auth:sanctum');
 
-// searches, do we even need this?
-// Route::get("/recipe/search", function () {return 0;});
+// recommendations
+Route::get("/recommendation/top_recent", [RecipeController::class, "index_recent"]);
+Route::get("/recommendation/top_liked", [RecipeController::class, "index_liked"]);
+
+// search
+Route::get("/search/recipe", [RecipeController::class, "search"]);

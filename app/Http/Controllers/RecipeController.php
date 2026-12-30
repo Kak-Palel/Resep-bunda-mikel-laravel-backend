@@ -16,6 +16,32 @@ class RecipeController extends Controller
     }
 
     /**
+     * Display most recent recipes.
+     */
+    public function index_recent(Request $request)
+    {
+        if($request->has('limit')) {
+            return response()->json(Recipe::withCount('likes')->orderByDesc("updated_at")->limit($request->limit)->get(), 200);
+        }
+        else {
+            return response()->json(Recipe::withCount('likes')->orderByDesc("updated_at")->get(), 200);
+        }
+    }
+
+    /**
+     * Display a most liked recipes.
+     */
+    public function index_liked(Request $request)
+    {
+        if($request->has('limit')) {
+            return response()->json(Recipe::withCount('likes')->orderByDesc("likes_count")->limit($request->limit)->get(), 200);
+        }
+        else {
+            return response()->json(Recipe::withCount('likes')->orderByDesc("likes_count")->get(), 200);
+        }
+    }
+
+    /**
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
@@ -46,6 +72,36 @@ class RecipeController extends Controller
     public function show(Recipe $recipe)
     {
         return response()->json(Recipe::where("id", $recipe->id)->withCount('likes')->first(), 200);
+    }
+
+
+    /**
+    * Search a recipe with typo protection.
+    */
+    public function search(Request $request)
+    {
+        $validated = $request->validate(['q' => 'required|string|max:255']);
+
+        $query = strtolower(trim($validated['q']));
+        $threshold = 0.3;
+
+        $recipes = Recipe::query()->get(['id', 'author_id', 'title', 'image', 'time_to_create', 'difficulty', 'servings'])->map(function (Recipe $recipe) use ($query) {
+                $title = strtolower($recipe->title);
+
+                if (str_contains($title, $query)) {
+                    $recipe->score = 0.0;
+                    return $recipe;
+                }
+
+                $maxLen = max(strlen($query), strlen($title));
+                $recipe->score = $maxLen > 0
+                    ? levenshtein($query, $title) / $maxLen
+                    : 1.0;
+
+                return $recipe;
+            })->filter(fn (Recipe $recipe) => $recipe->score <= $threshold)->sortBy('score')->values();
+
+        return response()->json($recipes, 200);
     }
 
     /**

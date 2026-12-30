@@ -4,10 +4,16 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
 
+// auth
+Route::post("/auth/register", [AuthController::class, "register"]);
+Route::post("/auth/login", [AuthController::class, "login"]);
 
+// basic crud
 Route::get("/user", [UserController::class, "index"]);
 Route::get("/user/{user}", [UserController::class, "show"]);
-Route::post("/user/register", [AuthController::class, "register"]);
-Route::post("/user/login", [AuthController::class, "login"]);
+Route::get("/user/{user}/recipe", [UserController::class, "show_recipes"]);
 Route::put("/user", [UserController::class, "update"])->middleware('auth:sanctum');
 Route::delete("/user", [UserController::class, "destroy"])->middleware('auth:sanctum');
+
+// search
+Route::get("/search/user", [UserController::class, "search"]);

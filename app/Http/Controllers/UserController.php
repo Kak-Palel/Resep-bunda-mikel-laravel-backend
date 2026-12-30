@@ -23,6 +23,40 @@ class UserController extends Controller
         return response()->json(User::where("id", $user->id)->with(["likes:id,user_id,recipe_id", "recipes:id,author_id,title", "following:followed_id,following_id", "followers:following_id,followed_id"])->first(), 200);
     }
 
+    public function show_recipes(User $user)
+    {
+        return response()->json($user->recipes()->get(), 200);
+    }
+
+    /**
+    * Search a user with typo protection.
+    */
+    public function search(Request $request)
+    {
+        $validated = $request->validate(['q' => 'required|string|max:255']);
+
+        $query = strtolower(trim($validated['q']));
+        $threshold = 0.3;
+
+        $users = User::query()->get(['id', 'name', 'email'])->map(function (User $user) use ($query) {
+                $name = strtolower($user->name);
+
+                if (str_contains($name, $query)) {
+                    $user->score = 0.0;
+                    return $user;
+                }
+
+                $maxLen = max(strlen($query), strlen($name));
+                $user->score = $maxLen > 0
+                    ? levenshtein($query, $name) / $maxLen
+                    : 1.0;
+
+                return $user;
+            })->filter(fn (User $user) => $user->score <= $threshold)->sortBy('score')->values();
+
+        return response()->json($users, 200);
+    }
+
     /**
      * Update the specified resource in storage.
      */
