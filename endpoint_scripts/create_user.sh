@@ -1,6 +1,6 @@
 #!/bin/bash
 
-curl -X POST localhost:8000/api/user/register \
+curl -X POST localhost:8000/api/auth/register \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
 -d '{

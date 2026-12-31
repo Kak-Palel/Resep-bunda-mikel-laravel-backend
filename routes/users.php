@@ -7,6 +7,9 @@ use App\Http\Controllers\UserController;
 // auth
 Route::post("/auth/register", [AuthController::class, "register"]);
 Route::post("/auth/login", [AuthController::class, "login"]);
+Route::delete("/auth/logout", [AuthController::class, "logout"])->middleware('auth:sanctum');
+Route::delete("/auth/logout/{device_name}", [AuthController::class, "logout_device"])->middleware('auth:sanctum');
+Route::delete("/auth/logout_all", [AuthController::class, "logout_all_device"])->middleware('auth:sanctum');
 
 // basic crud
 Route::get("/user", [UserController::class, "index"]);
