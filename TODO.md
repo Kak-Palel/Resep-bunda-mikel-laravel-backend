@@ -1,4 +1,4 @@
-- [ ] Implement password changing
+- [x] Implement password changing
 - [x] Establish user authentication
 - [x] Add top chef by most followed chef
 - [x] Add top chef by most liked chef

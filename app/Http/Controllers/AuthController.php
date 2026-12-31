@@ -59,11 +59,27 @@ class AuthController extends Controller
     public function logout_device(Request $request, String $device_name) {
         $request->user()->tokens()->where("name", $device_name)->delete();
         return response("success", 204);
+    }
+
+
+    public function change_password(Request $request)
+    {
+        $validated = $request->validate([
+            'current_password' => 'required|string|min:8',
+            'new_password' => 'required|string|min:8|confirmed|different:current_password'
+        ]);
+
+        $user = $request->user();
+        if (! Hash::check($validated['current_password'], $user->password)) {
+            throw ValidationException::withMessages([
+                'current_password' => ['The provided credentials are incorrect.'],
+            ]);
         }
 
-        public function logout_all_device(Request $request) {
-            $request->user()->tokens()->delete();
-            return response("success", 204);
+        $user->update(['password' => Hash::make($validated['new_password'])]);
+        $user->tokens()->where('id', '!=', $user->currentAccessToken()->id)->delete();
+
+        return response()->json(['message' => 'Password updated successfully.'], 200);
     }
 
 }

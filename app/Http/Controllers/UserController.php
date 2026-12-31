@@ -90,8 +90,7 @@ class UserController extends Controller
     {
         $validated = $request->validate([
             "name" => 'sometimes|string|max:256',
-            "email" => 'sometimes|string|email|unique:users,email',
-            'password' => 'sometimes|string|min:8'
+            "email" => 'sometimes|string|email|unique:users,email'
         ]);
 
         $request->user()->update($validated);
